@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# Perbarui URL Sitemap sesuai domain deployment final Anda
+Sitemap: https://alc-website.pages.dev/sitemap.xml

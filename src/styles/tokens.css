@@ -1,0 +1,44 @@
+:root {
+  /* Palet Utama - Disarikan langsung dari logo asli Al-Muhzam (logoalc.png) */
+  --alc-navy: #062452;
+  --alc-navy-deep: #04193b;
+  --alc-navy-soft: #eef2f8;
+
+  --alc-teal: #006e75;
+  --alc-teal-deep: #00555b;
+  --alc-teal-soft: #e7f4f4;
+
+  --alc-brick: #9b1a24;
+  --alc-brick-soft: #f9ecee;
+
+  --alc-leaf: #1a361e;
+  --alc-leaf-soft: #edf3ee;
+
+  /* Permukaan & Netral Hangat */
+  --alc-white: #ffffff;
+  --alc-offwhite: #faf9f6;
+  --alc-warm: #f3efe7;
+  --alc-warm-deep: #e7e0d4;
+  --alc-border: #e2ddd3;
+
+  /* Teks */
+  --alc-ink: #111c2d;
+  --alc-ink-muted: #475467;
+  --alc-ink-subtle: #667085;
+
+  /* Status Semantik */
+  --alc-success: #1a5d3a;
+  --alc-warning: #9a5b13;
+  --alc-danger: #9b1a24;
+
+  /* Tipografi */
+  --font-heading: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radius & Bayangan Halus (konsisten di seluruh halaman) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-subtle: 0 1px 2px rgba(6, 36, 82, 0.05), 0 4px 14px rgba(6, 36, 82, 0.04);
+  --shadow-card: 0 2px 8px rgba(6, 36, 82, 0.06), 0 12px 28px rgba(6, 36, 82, 0.05);
+}
