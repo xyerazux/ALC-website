@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   Building2,
+  Camera,
   Check,
   Instagram,
   MapPin,
@@ -10,7 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { DEFAULT_EDUCATION_UNITS, DEFAULT_GALLERY_ITEMS } from '../../config/site';
+import { DEFAULT_EDUCATION_UNITS } from '../../config/site';
 import { useDocumentHead } from '../../hooks/useDocumentHead';
 import { useContactInfo, useSiteProfile } from '../../hooks/useSiteData';
 import {
@@ -19,6 +20,7 @@ import {
   fetchPublishedArticles,
 } from '../../services/publicContentService';
 import type { Article, EducationUnit, GalleryItem } from '../../types/content';
+import { EmptyState } from '../../components/common/EmptyState';
 import { OptimizedImage } from '../../components/common/OptimizedImage';
 import { SectionHeader } from '../../components/common/SectionHeader';
 import { WhatsAppButton } from '../../components/common/WhatsAppButton';
@@ -31,9 +33,8 @@ export function HomePage() {
   const { profile } = useSiteProfile();
   const { contact } = useContactInfo();
   const [units, setUnits] = useState<EducationUnit[]>(DEFAULT_EDUCATION_UNITS);
-  const [featuredGallery, setFeaturedGallery] = useState<GalleryItem[]>(
-    DEFAULT_GALLERY_ITEMS.filter((item) => item.isFeaturedHome),
-  );
+  const [featuredGallery, setFeaturedGallery] = useState<GalleryItem[]>([]);
+  const [galleryLoading, setGalleryLoading] = useState(true);
   const [latestArticles, setLatestArticles] = useState<Article[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -42,7 +43,7 @@ export function HomePage() {
     description:
       'Profil resmi Al-Muhzam Learning Center (ALC) di Cileungsi, Bogor. Menaungi PAUD Al-Muhzam – Islamic Bilingual School dan Rumah Qur\'an Al-Muhzam sejak 2015.',
     path: '/',
-    image: '/galeri/bangunan/tampakdepan.jpeg',
+    image: '/og-alc.jpg',
   });
 
   useEffect(() => {
@@ -51,12 +52,16 @@ export function HomePage() {
       fetchEducationUnits(),
       fetchFeaturedGallery(),
       fetchPublishedArticles({ page: 1, pageSize: 3 }),
-    ]).then(([unitRows, galleryRows, articlePage]) => {
-      if (!active) return;
-      setUnits(unitRows);
-      setFeaturedGallery(galleryRows);
-      setLatestArticles(articlePage.items);
-    });
+    ])
+      .then(([unitRows, galleryRows, articlePage]) => {
+        if (!active) return;
+        setUnits(unitRows);
+        setFeaturedGallery(galleryRows);
+        setLatestArticles(articlePage.items);
+      })
+      .finally(() => {
+        if (active) setGalleryLoading(false);
+      });
     return () => {
       active = false;
     };
@@ -64,13 +69,13 @@ export function HomePage() {
 
   return (
     <>
-      {/* 1. Hero: Identitas ALC, Penjelasan Ringkas & CTA */}
+      {/* 1. Full-Width Photographic Hero Carousel */}
       <HeroEditorial profile={profile} contact={contact} />
 
-      {/* 2. Pengenalan Singkat Lembaga (White + Fakta Visual Ringkas) */}
-      <section className="border-b border-[var(--alc-border)] bg-white py-11 sm:py-16 lg:py-20">
+      {/* 2. Institutional Introduction (Editorial Ringkas & Human) */}
+      <section className="border-b border-[var(--alc-border)] bg-white py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
             <div className="lg:col-span-7">
               <SectionHeader
                 eyebrow="Mengenal ALC"
@@ -79,6 +84,9 @@ export function HomePage() {
               />
               <p className="mt-4 max-w-prose text-sm leading-relaxed text-[var(--alc-ink-muted)] sm:text-base">
                 {profile.shortIntro}
+              </p>
+              <p className="mt-3 max-w-prose text-sm leading-relaxed text-[var(--alc-ink-muted)] sm:text-base">
+                {profile.locationRelationshipNote}
               </p>
               <div className="mt-5">
                 <Link
@@ -91,39 +99,44 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Penanda Fakta Lembaga (ringkas & mudah dipindai di HP) */}
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-4 lg:col-span-5">
-              <div className="rounded-[var(--radius-md)] border border-[var(--alc-border)] bg-[var(--alc-offwhite)] p-3.5 sm:p-5">
-                <p className="font-heading text-xl font-bold text-[var(--alc-navy)] sm:text-2xl">
-                  {profile.foundedYear}
-                </p>
-                <p className="mt-1 text-[11px] font-medium leading-snug text-[var(--alc-ink-muted)] sm:text-xs">
-                  Awal berdiri Rumah Qur&apos;an
-                </p>
-              </div>
-              <div className="rounded-[var(--radius-md)] border border-[var(--alc-border)] bg-[var(--alc-offwhite)] p-3.5 sm:p-5">
-                <p className="font-heading text-xl font-bold text-[var(--alc-teal)] sm:text-2xl">
-                  2 Unit
-                </p>
-                <p className="mt-1 text-[11px] font-medium leading-snug text-[var(--alc-ink-muted)] sm:text-xs">
-                  PAUD &amp; Rumah Qur&apos;an
-                </p>
-              </div>
-              <div className="rounded-[var(--radius-md)] border border-[var(--alc-border)] bg-[var(--alc-offwhite)] p-3.5 sm:p-5">
-                <p className="font-heading text-xl font-bold text-[var(--alc-brick)] sm:text-2xl">
-                  1 Atap
-                </p>
-                <p className="mt-1 text-[11px] font-medium leading-snug text-[var(--alc-ink-muted)] sm:text-xs">
-                  Satu bangunan &amp; lokasi
-                </p>
-              </div>
-            </div>
+            {/* Ringkasan Identitas Terverifikasi (editorial, bukan kartu statistik besar) */}
+            <aside className="rounded-[var(--radius-md)] border border-[var(--alc-border)] bg-[var(--alc-offwhite)] p-5 sm:p-6 lg:col-span-5">
+              <h3 className="font-heading text-sm font-bold uppercase tracking-[0.1em] text-[var(--alc-navy)]">
+                Ringkasan Identitas Lembaga
+              </h3>
+              <dl className="mt-4 divide-y divide-[var(--alc-border)] text-sm">
+                <div className="flex items-start justify-between gap-4 py-3 first:pt-0">
+                  <dt className="text-[var(--alc-ink-subtle)]">Berdiri Sejak</dt>
+                  <dd className="text-right font-semibold text-[var(--alc-navy)]">
+                    Tahun {profile.foundedYear}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-4 py-3">
+                  <dt className="text-[var(--alc-ink-subtle)]">Bidang</dt>
+                  <dd className="text-right font-semibold text-[var(--alc-navy)]">
+                    {profile.field}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-4 py-3">
+                  <dt className="text-[var(--alc-ink-subtle)]">Unit Pendidikan</dt>
+                  <dd className="text-right font-semibold text-[var(--alc-navy)]">
+                    PAUD Al-Muhzam &amp; Rumah Qur&apos;an Al-Muhzam
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-4 py-3 last:pb-0">
+                  <dt className="shrink-0 text-[var(--alc-ink-subtle)]">Lokasi</dt>
+                  <dd className="text-right text-xs leading-relaxed text-[var(--alc-ink)] sm:text-sm">
+                    Desa Situsari, Cileungsi, Bogor
+                  </dd>
+                </div>
+              </dl>
+            </aside>
           </div>
         </div>
       </section>
 
       {/* 3. Unit Pendidikan di Lingkungan ALC (Warm Neutral Background) */}
-      <section className="border-b border-[var(--alc-border)] bg-[var(--alc-warm)] subtle-lattice-bg py-11 sm:py-16 lg:py-20">
+      <section className="border-b border-[var(--alc-border)] bg-[var(--alc-warm)] subtle-lattice-bg py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <SectionHeader
@@ -188,7 +201,6 @@ export function HomePage() {
                       {unit.shortDescription}
                     </p>
 
-                    {/* 2 poin ringkas agar cepat dipindai di HP */}
                     <ul className="mt-4 space-y-1.5 border-t border-[var(--alc-border)] pt-3.5 text-xs text-[var(--alc-ink)] sm:text-sm">
                       {unit.highlights.slice(0, 2).map((h, i) => (
                         <li key={i} className="flex items-start gap-2">
@@ -218,7 +230,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Nilai dan Pendekatan Lembaga (Navy Editorial Section dengan Pola Geometris Halus) */}
+      {/* 4. Nilai dan Pendekatan Lembaga (Navy Editorial Section) */}
       <section className="relative overflow-hidden bg-[var(--alc-navy)] islamic-geo-dark py-12 text-white sm:py-16 lg:py-20">
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
@@ -253,28 +265,23 @@ export function HomePage() {
               <h3 className="font-heading text-lg font-semibold text-white sm:text-xl">
                 Pendekatan Pendidikan yang Diterapkan
               </h3>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-4 divide-y divide-white/12 border-y border-white/12">
                 {profile.valuesAndStrengths.slice(0, 6).map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-white/12 bg-white/6 p-3.5"
-                  >
+                  <li key={idx} className="flex items-start gap-3 py-3.5">
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#006e75] text-white">
                       <Check className="h-3 w-3" aria-hidden="true" />
                     </span>
-                    <span className="text-xs leading-relaxed text-slate-100 sm:text-sm">
-                      {item}
-                    </span>
-                  </div>
+                    <span className="text-sm leading-relaxed text-slate-100">{item}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
       {/* 5. Dokumentasi Kegiatan & Fasilitas Pilihan (Grid Seragam 4:3) */}
-      <section className="border-b border-[var(--alc-border)] bg-white py-11 sm:py-16 lg:py-20">
+      <section className="border-b border-[var(--alc-border)] bg-white py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <SectionHeader
@@ -292,22 +299,56 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {featuredGallery.slice(0, 4).map((item, index) => (
-              <GalleryThumbCard
-                key={item.id}
-                item={item}
-                showCaption={false}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 270px"
-                onOpen={() => setLightboxIndex(index)}
+          {galleryLoading ? (
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+              {[1, 2, 3, 4].map((n) => (
+                <div
+                  key={n}
+                  className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--alc-border)] bg-[var(--alc-offwhite)]"
+                >
+                  <div className="aspect-[4/3] w-full animate-pulse bg-[var(--alc-warm)]" />
+                  <div className="space-y-2 p-4">
+                    <div className="h-3 w-20 animate-pulse rounded bg-[var(--alc-warm)]" />
+                    <div className="h-4 w-3/4 animate-pulse rounded bg-[var(--alc-warm)]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : featuredGallery.length === 0 ? (
+            <div className="mt-8">
+              <EmptyState
+                icon={Camera}
+                title="Dokumentasi Pilihan Belum Ditampilkan"
+                description="Foto pilihan yang telah diterbitkan oleh pengelola ALC akan tampil di bagian ini. Anda dapat membuka halaman Galeri untuk melihat seluruh dokumentasi yang tersedia."
+                action={
+                  <Link
+                    to="/galeri"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--alc-navy)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--alc-navy-deep)]"
+                  >
+                    <span>Kunjungi Halaman Galeri</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                }
               />
-            ))}
-          </div>
+            </div>
+          ) : (
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+              {featuredGallery.slice(0, 4).map((item, index) => (
+                <GalleryThumbCard
+                  key={item.id}
+                  item={item}
+                  showCaption={false}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 270px"
+                  onOpen={() => setLightboxIndex(index)}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       {/* 6. Artikel dan Informasi Terbaru */}
-      <section className="border-b border-[var(--alc-border)] bg-[var(--alc-offwhite)] py-10 sm:py-16">
+      <section className="border-b border-[var(--alc-border)] bg-[var(--alc-offwhite)] py-11 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <SectionHeader
@@ -360,8 +401,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. Kontak & Ajakan Menghubungi ALC (Warm Neutral Band, berbeda warna dari Footer) */}
-      <section className="bg-[var(--alc-warm)] islamic-geo-light py-11 sm:py-16">
+      {/* 7. Kontak & Ajakan Menghubungi ALC */}
+      <section className="bg-[var(--alc-warm)] islamic-geo-light py-12 sm:py-16">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl">
             <p className="border-l-2 border-[var(--alc-brick)] pl-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--alc-brick)]">

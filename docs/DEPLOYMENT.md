@@ -26,7 +26,7 @@ Panduan ini menjelaskan cara menayangkan website Al-Muhzam Learning Center ke in
 2. Pada menu sebelah kiri, buka **Workers & Pages** → **Create** → tab **Pages** → **Connect to Git**.
 3. Pilih akun GitHub Anda dan pilih repository `alc-website`.
 4. Isi konfigurasi build persis seperti berikut:
-   - **Project name:** `alc-website` (akan menghasilkan alamat bawaan gratis `https://alc-website.pages.dev`)
+   - **Project name:** `alc-website` (domain produksi aktif: `https://alc-website-2m8.pages.dev`)
    - **Production branch:** `main`
    - **Framework preset:** `Vite` (atau `None`)
    - **Build command:** `npm run build`
@@ -34,7 +34,8 @@ Panduan ini menjelaskan cara menayangkan website Al-Muhzam Learning Center ke in
 5. Buka bagian **Environment variables** (untuk Production dan Preview), lalu tambahkan:
    - `VITE_SUPABASE_URL` = *(Project URL dari Supabase)*
    - `VITE_SUPABASE_ANON_KEY` = *(anon/publishable key dari Supabase)*
-   - `VITE_SITE_URL` = `https://alc-website.pages.dev` *(sesuaikan dengan URL `.pages.dev` Anda)*
+   - `VITE_SITE_URL` = `https://alc-website-2m8.pages.dev`
+   - `NODE_VERSION` *(opsional bila menjalankan test di CI/build)* = `22.22.2` atau `24.15.0` (sesuai kebutuhan engine `jsdom` pada `package.json`)
 6. Klik **Save and Deploy**.
 7. Tunggu sekitar 1–2 menit hingga proses build selesai dan website dapat diakses secara online.
 
@@ -42,7 +43,8 @@ Panduan ini menjelaskan cara menayangkan website Al-Muhzam Learning Center ke in
 
 ## 3. Pengaturan Domain & File Pendukung
 
-- **Domain Bawaan Gratis:** Cloudflare Pages menyediakan subdomain `*.pages.dev` secara gratis beserta sertifikat HTTPS otomatis.
+- **Domain Bawaan Gratis:** Cloudflare Pages menyediakan subdomain `*.pages.dev` secara gratis beserta sertifikat HTTPS otomatis. Domain produksi aktif saat ini: `https://alc-website-2m8.pages.dev`.
+- **Pratinjau Media Sosial (WhatsApp / Open Graph):** Halaman utama menyajikan metadata Open Graph statis lengkap dengan gambar `https://alc-website-2m8.pages.dev/og-alc.jpg` (1200×630) langsung di `index.html`. Karena arsitektur saat ini adalah SPA statis tanpa SSR/prerendering, crawler yang tidak menjalankan JavaScript akan menampilkan pratinjau default lembaga untuk tautan artikel individual, sementara browser pengguna tetap menerima judul dan deskripsi spesifik artikel melalui `useDocumentHead`.
 - **Custom Domain (Opsional):** Jika di kemudian hari ALC membeli domain resmi (misalnya `.sch.id` atau `.or.id`), domain berbayar tersebut dapat dihubungkan ke Cloudflare Pages tanpa biaya tambahan hosting, lalu perbarui `VITE_SITE_URL`, `public/robots.txt`, dan `public/sitemap.xml`.
 - **Keamanan & Routing:** File `public/_headers` dan `public/_redirects` otomatis dibaca oleh Cloudflare Pages untuk menerapkan header keamanan (CSP, X-Frame-Options, nosniff) serta memastikan seluruh URL halaman React Router (`/tentang`, `/unit-pendidikan`, `/admin`, dll.) tidak menampilkan 404 saat di-refresh.
 

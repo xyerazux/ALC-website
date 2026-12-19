@@ -5,6 +5,7 @@ import { useDocumentHead } from '../../hooks/useDocumentHead';
 import { saveContactInfoAdmin } from '../../services/adminContentService';
 import { fetchContactInfo } from '../../services/publicContentService';
 import type { ContactInfo } from '../../types/content';
+import { isValidGoogleMapsEmbedUrl } from '../../utils/sanitize';
 import { StatusToast, type ToastMessage } from '../../components/admin/StatusToast';
 
 export function AdminSettingsPage() {
@@ -178,6 +179,15 @@ export function AdminSettingsPage() {
             }
             className="mt-1.5 w-full rounded-[var(--radius-sm)] border border-[var(--alc-border)] px-3.5 py-2 text-sm"
           />
+          {contact.googleMapsEmbedUrl?.trim() &&
+            !isValidGoogleMapsEmbedUrl(contact.googleMapsEmbedUrl) && (
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--alc-brick)]">
+                URL ini bukan tautan embed Google Maps yang valid. Gunakan URL dari menu
+                Google Maps &rarr; Bagikan &rarr; Sematkan peta (dimulai dengan{' '}
+                <code>https://www.google.com/maps/embed?pb=...</code>). Selama belum valid,
+                halaman Kontak otomatis menampilkan tombol &ldquo;Buka Lokasi di Google Maps&rdquo;.
+              </p>
+            )}
         </div>
 
         <div>

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { formatAndSanitizeArticleBody, isSafeUrl, sanitizeHtml, validateImageFile } from '../sanitize';
+import {
+  formatAndSanitizeArticleBody,
+  isSafeUrl,
+  isValidGoogleMapsEmbedUrl,
+  sanitizeHtml,
+  validateImageFile,
+} from '../sanitize';
 import { buildWhatsAppUrl, normalizeWhatsAppNumber } from '../whatsapp';
 import { formatDateId, slugify } from '../format';
 
@@ -23,6 +29,17 @@ describe('Keamanan XSS & Sanitasi Konten', () => {
     expect(isSafeUrl('/galeri/bangunan/tampakdepan.jpeg')).toBe(true);
     expect(isSafeUrl('javascript:alert(1)')).toBe(false);
     expect(isSafeUrl('//evil.example/steal')).toBe(false);
+  });
+
+  it('memvalidasi URL embed Google Maps secara ketat', () => {
+    expect(isValidGoogleMapsEmbedUrl('https://www.google.com/maps/embed?pb=!1m18!1m12')).toBe(true);
+    expect(isValidGoogleMapsEmbedUrl('https://maps.google.com/maps/embed?pb=123')).toBe(true);
+    expect(isValidGoogleMapsEmbedUrl('https://maps.app.goo.gl/abcdef')).toBe(false);
+    expect(isValidGoogleMapsEmbedUrl('https://www.google.com/maps/place/Bogor')).toBe(false);
+    expect(isValidGoogleMapsEmbedUrl('https://www.google.com/maps/search/?api=1&query=ALC')).toBe(false);
+    expect(isValidGoogleMapsEmbedUrl('http://www.google.com/maps/embed?pb=123')).toBe(false);
+    expect(isValidGoogleMapsEmbedUrl('https://evil.example/maps/embed?pb=123')).toBe(false);
+    expect(isValidGoogleMapsEmbedUrl(null)).toBe(false);
   });
 });
 

@@ -5,6 +5,7 @@ export interface SeoParams {
   description: string;
   path?: string;
   image?: string;
+  imageAlt?: string;
   type?: 'website' | 'article';
   noIndex?: boolean;
 }
@@ -33,14 +34,17 @@ export function applyDocumentSeo({
   title,
   description,
   path = '/',
-  image = '/galeri/bangunan/tampakdepan.jpeg',
+  image = '/og-alc.jpg',
+  imageAlt = 'Al-Muhzam Learning Center (ALC) — PAUD Al-Muhzam dan Rumah Qur\'an Al-Muhzam',
   type = 'website',
   noIndex = false,
 }: SeoParams): void {
   document.title = title;
 
   const canonicalUrl = `${env.siteUrl}${path.startsWith('/') ? path : `/${path}`}`;
-  const ogImageUrl = image.startsWith('http') ? image : `${env.siteUrl}${image}`;
+  const ogImageUrl = image.startsWith('http')
+    ? image
+    : `${env.siteUrl}${image.startsWith('/') ? image : `/${image}`}`;
 
   upsertMeta('meta[name="description"]', 'name', 'description', description);
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
@@ -48,6 +52,11 @@ export function applyDocumentSeo({
   upsertMeta('meta[property="og:type"]', 'property', 'og:type', type);
   upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
   upsertMeta('meta[property="og:image"]', 'property', 'og:image', ogImageUrl);
+  upsertMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', imageAlt);
+  upsertMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
+  upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+  upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+  upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl);
   upsertMeta(
     'meta[name="robots"]',
     'name',

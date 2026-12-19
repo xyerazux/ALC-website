@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://alc-website.pages.dev/</loc>
+    <loc>https://alc-website-2m8.pages.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://alc-website.pages.dev/tentang</loc>
+    <loc>https://alc-website-2m8.pages.dev/tentang</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alc-website.pages.dev/unit-pendidikan</loc>
+    <loc>https://alc-website-2m8.pages.dev/unit-pendidikan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://alc-website.pages.dev/pengajar</loc>
+    <loc>https://alc-website-2m8.pages.dev/pengajar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://alc-website.pages.dev/galeri</loc>
+    <loc>https://alc-website-2m8.pages.dev/galeri</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alc-website.pages.dev/artikel</loc>
+    <loc>https://alc-website-2m8.pages.dev/artikel</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://alc-website.pages.dev/kontak</loc>
+    <loc>https://alc-website-2m8.pages.dev/kontak</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -6,10 +6,11 @@ export function useDocumentHead({
   description,
   path,
   image,
+  imageAlt,
   type,
   noIndex,
 }: SeoParams): void {
   useEffect(() => {
-    applyDocumentSeo({ title, description, path, image, type, noIndex });
-  }, [title, description, path, image, type, noIndex]);
+    applyDocumentSeo({ title, description, path, image, imageAlt, type, noIndex });
+  }, [title, description, path, image, imageAlt, type, noIndex]);
 }

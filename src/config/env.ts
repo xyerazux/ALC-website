@@ -25,7 +25,7 @@ const isPlaceholderKey = rawSupabaseAnonKey.includes('your-supabase-anon');
 export const env: EnvConfig = {
   supabaseUrl: rawSupabaseUrl,
   supabaseAnonKey: rawSupabaseAnonKey,
-  siteUrl: isValidHttpUrl(rawSiteUrl) ? rawSiteUrl.replace(/\/+$/, '') : 'https://alc-website.pages.dev',
+  siteUrl: isValidHttpUrl(rawSiteUrl) ? rawSiteUrl.replace(/\/+$/, '') : 'https://alc-website-2m8.pages.dev',
   isSupabaseConfigured:
     isValidHttpUrl(rawSupabaseUrl) &&
     rawSupabaseAnonKey.length > 20 &&

@@ -8,6 +8,7 @@ interface WhatsAppButtonProps {
   customMessage?: string;
   variant?: 'primary' | 'secondary' | 'outline';
   className?: string;
+  tabIndex?: number;
 }
 
 export function WhatsAppButton({
@@ -17,6 +18,7 @@ export function WhatsAppButton({
   customMessage,
   variant = 'primary',
   className = '',
+  tabIndex,
 }: WhatsAppButtonProps) {
   const href = buildWhatsAppUrl(phoneNumber, context, customMessage);
 
@@ -32,6 +34,7 @@ export function WhatsAppButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      tabIndex={tabIndex}
       className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-sm)] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 ${variantClasses} ${className}`}
     >
       <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />

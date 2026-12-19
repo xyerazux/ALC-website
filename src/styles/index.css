@@ -19,8 +19,8 @@
   --color-alc-ink: #111c2d;
   --color-alc-muted: #475467;
 
-  --font-heading: 'Lora', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', 'Liberation Sans', sans-serif;
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', 'Liberation Sans', sans-serif;
 }
 
 @layer base {
@@ -49,8 +49,9 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
+    font-weight: 700;
     color: var(--alc-navy);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     line-height: 1.24;
   }
 

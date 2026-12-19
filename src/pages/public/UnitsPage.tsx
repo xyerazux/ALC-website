@@ -46,9 +46,8 @@ export function UnitsPage() {
               className="inline-flex min-h-[40px] items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--alc-border)] bg-white px-4 py-2 text-xs font-semibold text-[var(--alc-navy)] hover:border-[var(--alc-teal)] sm:text-sm"
             >
               <span
-                className={`h-2 w-2 rounded-full ${
-                  unit.primaryColor === 'brick' ? 'bg-[var(--alc-brick)]' : 'bg-[var(--alc-teal)]'
-                }`}
+                className={`h-2 w-2 rounded-full ${unit.primaryColor === 'brick' ? 'bg-[var(--alc-brick)]' : 'bg-[var(--alc-teal)]'
+                  }`}
                 aria-hidden="true"
               />
               <span>{unit.name}</span>

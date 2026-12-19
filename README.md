@@ -26,6 +26,7 @@ ALC-website/
 ├── public/
 │   ├── brand/                  # Logo asli & ukuran favicon/header
 │   ├── galeri/                 # Dokumentasi foto gedung & fasilitas asli ALC
+│   ├── og-alc.jpg              # Gambar pratinjau Open Graph / WhatsApp (1200x630)
 │   ├── _headers                # Security & caching headers Cloudflare Pages
 │   ├── _redirects              # Dukungan SPA routing di Cloudflare Pages
 │   ├── robots.txt
@@ -50,7 +51,7 @@ ALC-website/
 
 ## Setup Lokal untuk Developer
 
-1. **Prasyarat:** Node.js versi 20+ dan npm.
+1. **Prasyarat:** Node.js versi `^22.22.2`, `^24.15.0`, atau `>=26.0.0` (menyesuaikan kebutuhan `jsdom` pada environment test `vitest`) dan npm.
 2. **Instalasi dependensi:**
    ```bash
    npm install
@@ -60,7 +61,7 @@ ALC-website/
    ```bash
    cp .env.example .env
    ```
-   Isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` dari project Supabase Anda (lihat [docs/SUPABASE_SETUP.md](./docs/SUPABASE_SETUP.md)).
+   Isi `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (lihat [docs/SUPABASE_SETUP.md](./docs/SUPABASE_SETUP.md)), dan `VITE_SITE_URL` (`https://alc-website-2m8.pages.dev`).
    > Website tetap dapat dijalankan secara lokal dalam mode pratinjau tanpa koneksi Supabase (menggunakan data resmi bawaan dari `docs/ALC_CONTENT.md`), namun login & penyimpanan di Dashboard Admin memerlukan Supabase aktif.
 4. **Jalankan server pengembangan:**
    ```bash
@@ -82,3 +83,5 @@ ALC-website/
 - File `.env` sudah masuk `.gitignore` agar kredensial tidak ikut terunggah ke GitHub.
 - Seluruh tabel di Supabase dilindungi oleh **Row Level Security (RLS)**: pengunjung hanya bisa membaca konten yang berstatus terbit, sedangkan perubahan data hanya dapat dilakukan oleh akun yang terdaftar pada tabel `admin_users`.
 - Tidak tersedia fitur registrasi admin publik pada website.
+- **Domain produksi aktif:** `https://alc-website-2m8.pages.dev`.
+- **Catatan pratinjau artikel (SPA):** Karena situs menggunakan SPA statis di Cloudflare Pages, crawler media sosial (seperti WhatsApp) membaca metadata Open Graph statis dari `index.html` (`https://alc-website-2m8.pages.dev/og-alc.jpg`). Metadata per-artikel tetap diperbarui secara dinamis di browser melalui `useDocumentHead`.

@@ -3,7 +3,7 @@ import { useDocumentHead } from '../../hooks/useDocumentHead';
 import { useContactInfo } from '../../hooks/useSiteData';
 import { PageHeader } from '../../components/common/PageHeader';
 import { WhatsAppButton } from '../../components/common/WhatsAppButton';
-import { isSafeUrl } from '../../utils/sanitize';
+import { isValidGoogleMapsEmbedUrl } from '../../utils/sanitize';
 
 export function ContactPage() {
   const { contact } = useContactInfo();
@@ -15,9 +15,7 @@ export function ContactPage() {
     path: '/kontak',
   });
 
-  const hasSafeEmbedMap = Boolean(
-    contact.googleMapsEmbedUrl && isSafeUrl(contact.googleMapsEmbedUrl),
-  );
+  const hasSafeEmbedMap = isValidGoogleMapsEmbedUrl(contact.googleMapsEmbedUrl);
 
   return (
     <>
@@ -165,23 +163,32 @@ export function ContactPage() {
                   />
                 </div>
               ) : (
-                <div className="bg-[var(--alc-warm)] p-5 sm:p-7">
-                  <div className="rounded-[var(--radius-sm)] border border-[var(--alc-border)] bg-white p-5">
-                    <p className="text-sm leading-relaxed text-[var(--alc-ink-muted)]">
-                      Titik koordinat peta interaktif belum disematkan secara permanen sambil
-                      menunggu konfirmasi pin lokasi resmi dari pengelola ALC. Anda tetap dapat
-                      membuka pencarian alamat melalui Google Maps atau menanyakan patokan rute
-                      melalui WhatsApp.
-                    </p>
-                    <div className="mt-4">
+                <div className="bg-[var(--alc-warm)] islamic-geo-light p-5 sm:p-7">
+                  <div className="rounded-[var(--radius-md)] border border-[var(--alc-border)] bg-white p-5 sm:p-6">
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--alc-navy-soft)] text-[var(--alc-navy)]">
+                        <MapPin className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 className="font-heading text-base font-bold text-[var(--alc-navy)]">
+                          Petunjuk Arah melalui Google Maps
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--alc-ink-muted)]">
+                          Gunakan tombol di bawah untuk membuka lokasi Al-Muhzam Learning Center di
+                          aplikasi atau halaman Google Maps. Anda juga dapat menghubungi pengelola
+                          via WhatsApp apabila memerlukan patokan rute menuju lokasi.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-5 flex flex-wrap gap-3">
                       <a
                         href={contact.googleMapsDirectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--alc-navy)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--alc-navy-deep)]"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--alc-navy)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--alc-navy-deep)]"
                       >
                         <MapPin className="h-4 w-4" aria-hidden="true" />
-                        <span>Cari Alamat di Google Maps</span>
+                        <span>Buka Lokasi di Google Maps</span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </div>

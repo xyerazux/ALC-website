@@ -266,11 +266,11 @@ export async function fetchFeaturedGallery(): Promise<GalleryItem[]> {
     .limit(6)
     .returns<DbGalleryRow[]>();
 
-  if (error || !data || data.length === 0) {
+  if (error) {
     return DEFAULT_GALLERY_ITEMS.filter((item) => item.isFeaturedHome);
   }
 
-  return setCached('gallery_featured', data.map(mapGalleryRow));
+  return setCached('gallery_featured', (data ?? []).map(mapGalleryRow));
 }
 
 export interface PaginatedResult<T> {
@@ -328,7 +328,7 @@ export async function fetchPublishedGallery(params: {
 
   const { data, error, count } = await query.returns<DbGalleryRow[]>();
 
-  if (error || !data || (count === 0 && category === 'Semua')) {
+  if (error || !data) {
     const filtered =
       category === 'Semua'
         ? DEFAULT_GALLERY_ITEMS

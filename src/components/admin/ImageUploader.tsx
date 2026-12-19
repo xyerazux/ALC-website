@@ -1,6 +1,7 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { ImagePlus, Trash2, Upload } from 'lucide-react';
 import { uploadMediaImage } from '../../services/adminContentService';
+import { compressImageFile } from '../../utils/imageCompress';
 import { validateImageFile } from '../../utils/sanitize';
 
 interface ImageUploaderProps {
@@ -53,7 +54,8 @@ export function ImageUploader({
 
     setUploading(true);
     try {
-      const publicUrl = await uploadMediaImage(file, folder);
+      const fileToUpload = await compressImageFile(file);
+      const publicUrl = await uploadMediaImage(fileToUpload, folder);
       setPreviewUrl(publicUrl);
       onUploaded(publicUrl, dimensions);
     } catch (err) {

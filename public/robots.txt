@@ -3,5 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-# Perbarui URL Sitemap sesuai domain deployment final Anda
-Sitemap: https://alc-website.pages.dev/sitemap.xml
+Sitemap: https://alc-website-2m8.pages.dev/sitemap.xml

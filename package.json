@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
   "description": "Website resmi Al-Muhzam Learning Center (ALC) - PAUD Al-Muhzam & Rumah Qur'an Al-Muhzam",
   "scripts": {
     "dev": "vite",

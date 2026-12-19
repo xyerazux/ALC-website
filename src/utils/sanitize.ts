@@ -72,6 +72,31 @@ export function isSafeUrl(url: string): boolean {
   }
 }
 
+const GOOGLE_MAPS_EMBED_HOSTS = new Set([
+  'www.google.com',
+  'google.com',
+  'maps.google.com',
+  'www.google.co.id',
+]);
+
+/**
+ * Memvalidasi bahwa URL merupakan URL embed Google Maps resmi yang dapat dimuat di iframe.
+ * Menolak tautan berbagi biasa (maps.app.goo.gl, /maps/place, /maps/search) dan domain lain.
+ */
+export function isValidGoogleMapsEmbedUrl(url: string | null | undefined): boolean {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return false;
+    if (!GOOGLE_MAPS_EMBED_HOSTS.has(parsed.hostname.toLowerCase())) return false;
+    return parsed.pathname.startsWith('/maps/embed');
+  } catch {
+    return false;
+  }
+}
+
 const ALLOWED_IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp']);
 const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB
 
