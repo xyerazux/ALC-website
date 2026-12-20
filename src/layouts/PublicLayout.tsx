@@ -233,7 +233,15 @@ export function PublicLayout() {
               dilindungi.
             </p>
             <p className="text-slate-400">
-              Website dibuat oleh <span className="font-medium text-slate-300">Akhtar</span>
+              Made by{' '}
+              <a
+                href="https://linktr.ee/akhtrrrr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-slate-300 underline-offset-2 hover:text-white hover:underline"
+              >
+                Akhtar
+              </a>
             </p>
           </div>
         </div>
