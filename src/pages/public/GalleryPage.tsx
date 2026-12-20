@@ -285,7 +285,7 @@ export function GalleryPage() {
               <EmptyState
                 icon={LayoutGrid}
                 title="Belum Ada Dokumentasi yang Dipublikasikan"
-                description="Foto dan video kegiatan resmi ALC akan tampil di halaman ini setelah dipublikasikan oleh pengelola melalui dashboard admin."
+                description="Foto dan video kegiatan resmi ALC akan tampil di halaman ini segera setelah tersedia."
               />
             ) : (
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -312,7 +312,7 @@ export function GalleryPage() {
               <EmptyState
                 icon={Camera}
                 title={`Belum Ada Foto pada Kategori "${selectedPhotoCategory}"`}
-                description="Dokumentasi untuk kategori ini akan segera ditambahkan oleh pengelola ALC melalui dashboard admin."
+                description="Dokumentasi untuk kategori ini akan segera ditambahkan."
               />
             ) : (
               <>
@@ -359,7 +359,7 @@ export function GalleryPage() {
                   ? 'Belum Ada Video Dokumentasi yang Dipublikasikan'
                   : `Belum Ada Video pada Kategori "${selectedVideoCategory}"`
               }
-              description="Video dokumentasi kegiatan ALC (YouTube maupun YouTube Shorts) akan tampil di sini setelah ditambahkan dan diterbitkan oleh pengelola melalui dashboard admin."
+              description="Video dokumentasi kegiatan ALC (YouTube maupun YouTube Shorts) akan tampil di sini segera setelah tersedia."
             />
           ) : (
             <>

@@ -59,7 +59,7 @@ export function TeachersPage() {
             <EmptyState
               icon={Users}
               title="Data Resmi Pengajar & Pengelola Sedang Dilengkapi"
-              description="Profil lengkap tenaga pendidik dan pengelola ALC akan ditampilkan di halaman ini setelah data dan foto resmi dikonfirmasi serta dipublikasikan oleh pengelola melalui dashboard admin."
+              description="Profil lengkap tenaga pendidik dan pengelola ALC akan ditampilkan di halaman ini setelah data dan foto resmi dikonfirmasi."
               action={
                 <WhatsAppButton
                   phoneNumber={contact.whatsappNumber}

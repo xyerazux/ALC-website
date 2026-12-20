@@ -232,9 +232,9 @@ export function PublicLayout() {
               &copy; {new Date().getFullYear()} Al-Muhzam Learning Center (ALC). Seluruh hak cipta
               dilindungi.
             </p>
-            <Link to="/admin" className="text-slate-400 hover:text-slate-200">
-              Portal Pengelola Konten
-            </Link>
+            <p className="text-slate-400">
+              Website dibuat oleh <span className="font-medium text-slate-300">Akhtar</span>
+            </p>
           </div>
         </div>
       </footer>

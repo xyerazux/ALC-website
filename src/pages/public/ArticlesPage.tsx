@@ -103,7 +103,7 @@ export function ArticlesPage() {
             <EmptyState
               icon={Newspaper}
               title="Belum Ada Artikel yang Diterbitkan"
-              description="Pengelola Al-Muhzam Learning Center belum mempublikasikan artikel pada kategori ini. Seluruh informasi resmi akan ditampilkan segera setelah diterbitkan melalui dashboard admin."
+              description="Belum ada artikel pada kategori ini. Seluruh informasi resmi akan ditampilkan di halaman ini segera setelah tersedia."
               action={
                 <WhatsAppButton
                   phoneNumber={contact.whatsappNumber}
