@@ -19,6 +19,7 @@ export function AdminDashboardPage() {
     publishedArticles: 0,
     draftArticles: 0,
     galleryItems: 0,
+    galleryVideos: 0,
     teachersCount: 0,
   });
   const [loading, setLoading] = useState(true);
@@ -57,8 +58,8 @@ export function AdminDashboardPage() {
       icon: Users,
     },
     {
-      title: 'Galeri & Dokumentasi',
-      desc: 'Unggah foto bangunan, fasilitas, maupun dokumentasi kegiatan lembaga.',
+      title: 'Galeri Foto & Video',
+      desc: 'Unggah foto dokumentasi dan kelola video YouTube / YouTube Shorts lembaga.',
       to: '/admin/galeri',
       icon: Image,
     },
@@ -87,7 +88,7 @@ export function AdminDashboardPage() {
       </p>
 
       {/* Ringkasan Statistik */}
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="rounded-[var(--radius-md)] border border-[var(--alc-border)] bg-white p-5">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--alc-ink-subtle)]">
             <span>Artikel Terbit</span>
@@ -115,6 +116,16 @@ export function AdminDashboardPage() {
           </div>
           <p className="mt-2 font-heading text-3xl font-bold text-[var(--alc-navy)]">
             {loading ? '—' : stats.galleryItems}
+          </p>
+        </div>
+
+        <div className="rounded-[var(--radius-md)] border border-[var(--alc-border)] bg-white p-5">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--alc-ink-subtle)]">
+            <span>Video Galeri</span>
+            <Image className="h-4 w-4 text-[var(--alc-teal)]" aria-hidden="true" />
+          </div>
+          <p className="mt-2 font-heading text-3xl font-bold text-[var(--alc-navy)]">
+            {loading ? '—' : stats.galleryVideos}
           </p>
         </div>
 

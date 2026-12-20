@@ -20,8 +20,11 @@ Panduan ini disusun langkah demi langkah agar dapat diikuti dengan mudah oleh pe
 2. Klik **New query**.
 3. Salin seluruh isi file `supabase/migrations/001_initial_schema.sql`, tempel ke editor, lalu klik **Run**.
    - Script ini akan membuat 7 tabel (`admin_users`, `site_profile`, `education_units`, `teachers`, `gallery_items`, `articles`, `contact_info`), mengaktifkan **Row Level Security (RLS)**, dan membuat bucket penyimpanan `alc-media` (batas ukuran file 2 MB, khusus JPG/PNG/WebP).
-4. Buka tab query baru (**New query**), salin seluruh isi file `supabase/seed.sql`, lalu klik **Run**.
-   - Script ini mengisi profil resmi ALC, informasi PAUD Al-Muhzam & Rumah Qur'an Al-Muhzam, kontak resmi, serta daftar foto bangunan/fasilitas yang sudah ada.
+4. Buka tab query baru (**New query**), salin seluruh isi file `supabase/migrations/002_gallery_videos.sql`, lalu klik **Run**.
+   - Script aditif ini membuat tabel `gallery_videos` untuk fitur Galeri Dokumentasi Video (YouTube & YouTube Shorts) lengkap dengan index, trigger `updated_at`, dan kebijakan RLS berbasis `public.is_admin()`.
+   - Tidak mengubah tabel foto (`gallery_items`) maupun data lama.
+5. Buka tab query baru (**New query**), salin seluruh isi file `supabase/seed.sql`, lalu klik **Run**.
+   - Script ini mengisi profil resmi ALC, informasi PAUD Al-Muhzam & Rumah Qur'an Al-Muhzam, kontak resmi, serta daftar foto bangunan/fasilitas yang sudah ada. (Video dokumentasi sengaja tidak diisi data fiktif.)
 
 ---
 

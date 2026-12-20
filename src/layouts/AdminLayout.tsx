@@ -21,7 +21,7 @@ const ADMIN_NAV = [
   { label: 'Profil ALC', to: '/admin/profil', icon: Building2, end: false },
   { label: 'Unit Pendidikan', to: '/admin/unit', icon: BookOpen, end: false },
   { label: 'Pengajar & Pengelola', to: '/admin/pengajar', icon: Users, end: false },
-  { label: 'Galeri & Foto', to: '/admin/galeri', icon: Image, end: false },
+  { label: 'Galeri Foto & Video', to: '/admin/galeri', icon: Image, end: false },
   { label: 'Artikel & Info', to: '/admin/artikel', icon: Newspaper, end: false },
   { label: 'Kontak & Pengaturan', to: '/admin/pengaturan', icon: Settings, end: false },
 ];

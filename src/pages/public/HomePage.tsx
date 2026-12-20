@@ -19,7 +19,8 @@ import {
   fetchFeaturedGallery,
   fetchPublishedArticles,
 } from '../../services/publicContentService';
-import type { Article, EducationUnit, GalleryItem } from '../../types/content';
+import { fetchRecentPublishedVideos } from '../../services/videoService';
+import type { Article, EducationUnit, GalleryItem, GalleryVideo } from '../../types/content';
 import { EmptyState } from '../../components/common/EmptyState';
 import { OptimizedImage } from '../../components/common/OptimizedImage';
 import { SectionHeader } from '../../components/common/SectionHeader';
@@ -28,6 +29,8 @@ import { ArticleCard } from '../../components/public/ArticleCard';
 import { GalleryLightbox } from '../../components/public/GalleryLightbox';
 import { GalleryThumbCard } from '../../components/public/GalleryThumbCard';
 import { HeroEditorial } from '../../components/public/HeroEditorial';
+import { VideoPlayerModal } from '../../components/public/VideoPlayerModal';
+import { VideoThumbnailCard } from '../../components/public/VideoThumbnailCard';
 
 export function HomePage() {
   const { profile } = useSiteProfile();
@@ -36,7 +39,9 @@ export function HomePage() {
   const [featuredGallery, setFeaturedGallery] = useState<GalleryItem[]>([]);
   const [galleryLoading, setGalleryLoading] = useState(true);
   const [latestArticles, setLatestArticles] = useState<Article[]>([]);
+  const [recentVideos, setRecentVideos] = useState<GalleryVideo[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [activeVideo, setActiveVideo] = useState<GalleryVideo | null>(null);
 
   useDocumentHead({
     title: 'Al-Muhzam Learning Center (ALC) — Pendidikan dan Dakwah Islam',
@@ -52,12 +57,14 @@ export function HomePage() {
       fetchEducationUnits(),
       fetchFeaturedGallery(),
       fetchPublishedArticles({ page: 1, pageSize: 3 }),
+      fetchRecentPublishedVideos(3),
     ])
-      .then(([unitRows, galleryRows, articlePage]) => {
+      .then(([unitRows, galleryRows, articlePage, videoRows]) => {
         if (!active) return;
         setUnits(unitRows);
         setFeaturedGallery(galleryRows);
         setLatestArticles(articlePage.items);
+        setRecentVideos(videoRows);
       })
       .finally(() => {
         if (active) setGalleryLoading(false);
@@ -347,6 +354,39 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 5b. Preview Video Dokumentasi (hanya tampil jika ada video terbit) */}
+      {recentVideos.length > 0 && (
+        <section className="border-b border-[var(--alc-border)] bg-[var(--alc-warm)] subtle-lattice-bg py-11 sm:py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <SectionHeader
+                eyebrow="Video Dokumentasi"
+                title="Melihat Kegiatan Al-Muhzam"
+                description="Dokumentasi kegiatan dan perjalanan pendidikan Al-Muhzam Learning Center."
+                accentColor="brick"
+              />
+              <Link
+                to="/galeri?jenis=video"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[var(--alc-navy)] hover:text-[var(--alc-teal)]"
+              >
+                <span>Lihat semua video</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {recentVideos.slice(0, 3).map((video) => (
+                <VideoThumbnailCard
+                  key={video.id}
+                  video={video}
+                  onPlay={setActiveVideo}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 6. Artikel dan Informasi Terbaru */}
       <section className="border-b border-[var(--alc-border)] bg-[var(--alc-offwhite)] py-11 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -440,6 +480,8 @@ export function HomePage() {
         onClose={() => setLightboxIndex(null)}
         onNavigate={setLightboxIndex}
       />
+
+      <VideoPlayerModal video={activeVideo} onClose={() => setActiveVideo(null)} />
     </>
   );
 }

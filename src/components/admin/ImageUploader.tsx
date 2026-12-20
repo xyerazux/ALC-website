@@ -7,7 +7,7 @@ import { validateImageFile } from '../../utils/sanitize';
 interface ImageUploaderProps {
   label: string;
   currentUrl: string | null;
-  folder: 'galeri' | 'pengajar' | 'artikel' | 'unit';
+  folder: 'galeri' | 'pengajar' | 'artikel' | 'unit' | 'video';
   onUploaded: (url: string, dimensions?: { width: number; height: number }) => void;
   onClear?: () => void;
   helperText?: string;

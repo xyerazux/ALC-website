@@ -32,7 +32,7 @@ const STORAGE_BUCKET = 'alc-media';
 
 export async function uploadMediaImage(
   file: File,
-  folder: 'galeri' | 'pengajar' | 'artikel' | 'unit',
+  folder: 'galeri' | 'pengajar' | 'artikel' | 'unit' | 'video',
 ): Promise<string> {
   const validation = await validateImageFile(file);
   if (!validation.valid) {
@@ -61,10 +61,11 @@ export async function uploadMediaImage(
 export async function fetchAdminStats(): Promise<AdminStats> {
   const supabase = requireClient();
 
-  const [publishedRes, draftRes, galleryRes, teachersRes] = await Promise.all([
+  const [publishedRes, draftRes, galleryRes, videosRes, teachersRes] = await Promise.all([
     supabase.from('articles').select('id', { count: 'exact', head: true }).eq('status', 'published'),
     supabase.from('articles').select('id', { count: 'exact', head: true }).eq('status', 'draft'),
     supabase.from('gallery_items').select('id', { count: 'exact', head: true }),
+    supabase.from('gallery_videos').select('id', { count: 'exact', head: true }),
     supabase.from('teachers').select('id', { count: 'exact', head: true }),
   ]);
 
@@ -72,6 +73,7 @@ export async function fetchAdminStats(): Promise<AdminStats> {
     publishedArticles: publishedRes.count ?? 0,
     draftArticles: draftRes.count ?? 0,
     galleryItems: galleryRes.count ?? 0,
+    galleryVideos: videosRes.error ? 0 : (videosRes.count ?? 0),
     teachersCount: teachersRes.count ?? 0,
   };
 }

@@ -91,6 +91,28 @@ export interface DbArticleRow {
   updated_at: string;
 }
 
+export interface DbGalleryVideoRow {
+  id: string;
+  youtube_video_id: string;
+  youtube_url: string;
+  title: string;
+  description: string | null;
+  category:
+    | 'Kegiatan ALC'
+    | 'PAUD Al-Muhzam'
+    | 'Rumah Qur\'an'
+    | 'Majelis Taklim'
+    | 'Kegiatan Guru'
+    | 'Lainnya';
+  thumbnail_url: string | null;
+  orientation: 'portrait' | 'landscape';
+  duration_label: string | null;
+  display_order: number;
+  is_published: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface DbContactRow {
   id: string;
   address: string;

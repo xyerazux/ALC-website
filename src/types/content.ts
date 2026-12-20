@@ -115,9 +115,36 @@ export interface ContactInfo {
   updatedAt?: string;
 }
 
+export type VideoOrientation = 'portrait' | 'landscape';
+
+export type VideoCategory =
+  | 'Kegiatan ALC'
+  | 'PAUD Al-Muhzam'
+  | 'Rumah Qur\'an'
+  | 'Majelis Taklim'
+  | 'Kegiatan Guru'
+  | 'Lainnya';
+
+export interface GalleryVideo {
+  id: string;
+  youtubeVideoId: string;
+  youtubeUrl: string;
+  title: string;
+  description: string | null;
+  category: VideoCategory;
+  thumbnailUrl: string | null;
+  orientation: VideoOrientation;
+  durationLabel: string | null;
+  displayOrder: number;
+  isPublished: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface AdminStats {
   publishedArticles: number;
   draftArticles: number;
   galleryItems: number;
+  galleryVideos: number;
   teachersCount: number;
 }

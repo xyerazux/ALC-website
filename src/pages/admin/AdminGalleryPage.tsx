@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Image as ImageIcon, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Camera, Film, Image as ImageIcon, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useDocumentHead } from '../../hooks/useDocumentHead';
 import {
   deleteGalleryItemAdmin,
@@ -7,6 +7,7 @@ import {
   upsertGalleryItemAdmin,
 } from '../../services/adminContentService';
 import type { GalleryCategory, GalleryItem } from '../../types/content';
+import { AdminVideoManager } from '../../components/admin/AdminVideoManager';
 import { ImageUploader } from '../../components/admin/ImageUploader';
 import { StatusToast, type ToastMessage } from '../../components/admin/StatusToast';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
@@ -47,6 +48,7 @@ const EMPTY_FORM: GalleryFormState = {
 };
 
 export function AdminGalleryPage() {
+  const [activeTab, setActiveTab] = useState<'foto' | 'video'>('foto');
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [form, setForm] = useState<GalleryFormState>(EMPTY_FORM);
   const [showForm, setShowForm] = useState(false);
@@ -150,22 +152,70 @@ export function AdminGalleryPage() {
             Kelola Galeri &amp; Dokumentasi
           </h1>
           <p className="mt-1 text-sm text-[var(--alc-ink-muted)]">
-            Unggah foto dokumentasi resmi ALC. Pastikan foto anak-anak telah mendapat izin pihak
-            berwenang.
+            Kelola dokumentasi foto dan video YouTube resmi Al-Muhzam Learning Center.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setForm({ ...EMPTY_FORM, sortOrder: items.length + 1 });
-            setShowForm(true);
-          }}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--alc-navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--alc-navy-deep)]"
+
+        {/* Sub-navigasi Galeri: Foto / Video */}
+        <div
+          className="inline-flex rounded-[var(--radius-md)] border border-[var(--alc-border)] bg-white p-1"
+          role="tablist"
+          aria-label="Jenis konten galeri"
         >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>Tambah Foto Galeri</span>
-        </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'foto'}
+            onClick={() => setActiveTab('foto')}
+            className={`inline-flex min-h-[38px] items-center gap-2 rounded-[var(--radius-sm)] px-4 py-1.5 text-sm font-semibold transition-colors ${
+              activeTab === 'foto'
+                ? 'bg-[var(--alc-navy)] text-white'
+                : 'text-[var(--alc-ink-muted)] hover:bg-[var(--alc-warm)]'
+            }`}
+          >
+            <Camera className="h-4 w-4" aria-hidden="true" />
+            <span>Foto</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'video'}
+            onClick={() => setActiveTab('video')}
+            className={`inline-flex min-h-[38px] items-center gap-2 rounded-[var(--radius-sm)] px-4 py-1.5 text-sm font-semibold transition-colors ${
+              activeTab === 'video'
+                ? 'bg-[var(--alc-navy)] text-white'
+                : 'text-[var(--alc-ink-muted)] hover:bg-[var(--alc-warm)]'
+            }`}
+          >
+            <Film className="h-4 w-4" aria-hidden="true" />
+            <span>Video</span>
+          </button>
+        </div>
       </div>
+
+      {activeTab === 'video' ? (
+        <div className="mt-6">
+          <AdminVideoManager />
+        </div>
+      ) : (
+        <div className="mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-[var(--alc-ink-muted)]">
+              Unggah foto dokumentasi resmi ALC. Pastikan foto anak-anak telah mendapat izin pihak
+              berwenang.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setForm({ ...EMPTY_FORM, sortOrder: items.length + 1 });
+                setShowForm(true);
+              }}
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--alc-navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--alc-navy-deep)]"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Tambah Foto Galeri</span>
+            </button>
+          </div>
 
       <div className="mt-5">
         <StatusToast message={toast} onDismiss={() => setToast(null)} />
@@ -353,6 +403,8 @@ export function AdminGalleryPage() {
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteTarget(null)}
       />
+        </div>
+      )}
     </div>
   );
 }

@@ -7,6 +7,7 @@ interface GalleryThumbCardProps {
   onOpen: () => void;
   showCaption?: boolean;
   sizes?: string;
+  aspectClass?: string;
 }
 
 /**
@@ -30,6 +31,7 @@ export function GalleryThumbCard({
   onOpen,
   showCaption = true,
   sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px',
+  aspectClass = 'aspect-[4/3]',
 }: GalleryThumbCardProps) {
   const objectPos = resolveObjectPosition(item.imageUrl);
 
@@ -39,7 +41,7 @@ export function GalleryThumbCard({
         type="button"
         onClick={onOpen}
         aria-label={`Lihat foto ukuran penuh: ${item.title}`}
-        className="relative block aspect-[4/3] w-full shrink-0 overflow-hidden bg-[var(--alc-warm)] text-left"
+        className={`relative block ${aspectClass} w-full shrink-0 overflow-hidden bg-[var(--alc-warm)] text-left`}
       >
         <OptimizedImage
           src={item.imageUrl}
