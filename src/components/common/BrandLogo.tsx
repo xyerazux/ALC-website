@@ -16,8 +16,8 @@ export function BrandLogo({ variant = 'header', showText = true }: BrandLogoProp
       <span className="inline-flex shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-white p-1 ring-1 ring-[var(--alc-border)]">
         <img
           src="/brand/logoalc-sm.png"
-          alt="Logo Al-Muhzam Learning Center dan PAUD Al-Muhzam"
-          width={280}
+          alt="Logo Al-Muhzam Learning Center"
+          width={256}
           height={256}
           className={`${sizeClass} object-contain`}
           decoding="async"
